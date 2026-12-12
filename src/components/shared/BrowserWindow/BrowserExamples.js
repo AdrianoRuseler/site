@@ -59,11 +59,20 @@ export const MockContentBrowser = () => (
 // Mobile-friendly browser
 export const MobileBrowser = () => (
   <WebBrowser
-    url="https://m.example.com"
     title="Mobile View"
     height="400px"
-    showNavigation={true}
-    showAddressBar={true}
+    showNavigation={false}
+    showAddressBar={false}
+    mockData={{
+      title: "Mobile layout preview",
+      subtitle: "Resize the page to see how the content reflows.",
+      sections: [
+        {
+          title: "Sample content",
+          content: "This preview uses local content so it works without loading an external site.",
+        },
+      ],
+    }}
   />
 );
 

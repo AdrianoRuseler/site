@@ -41,7 +41,7 @@ Display custom React content inside the browser frame:
 
 ## Mobile Browser
 
-Optimized for mobile viewing:
+A mobile-friendly example with local preview content:
 
 <MobileBrowser />
 
@@ -81,16 +81,18 @@ Create these files in your Docusaurus project:
 ```
 src/
 └── components/
-    ├── WebBrowser.js          # Main browser component
-    ├── WebBrowser.module.css  # Browser styles
-    └── BrowserExamples.js     # Example components (optional)
+    └── shared/
+        └── BrowserWindow/
+            ├── WebBrowser.js
+            ├── WebBrowser.module.css
+            └── BrowserExamples.js
 ```
 
 ### 2. Usage in MDX
 
 ```jsx
-import WebBrowser from '@site/src/components/BrowserWindow/WebBrowser';
-import { BasicBrowser, InteractiveBrowser } from '@site/src/components/BrowserWindow/BrowserExamples';
+import WebBrowser from '@site/src/components/shared/BrowserWindow/WebBrowser';
+import { BasicBrowser, InteractiveBrowser } from '@site/src/components/shared/BrowserWindow/BrowserExamples';
 
 <WebBrowser url="https://example.com" height="500px" />
 <BasicBrowser />
@@ -146,4 +148,6 @@ const mockData = {
 
 ## Security Note
 
-When using `iframe` mode with external URLs, the component includes sandbox attributes for security. Some websites may not display due to X-Frame-Options headers. Use `mockData` or `content` props for guaranteed display.
+The component loads external URLs in a sandboxed `iframe`. An empty preview can mean that the URL itself is unavailable or that the destination disallows framing with `X-Frame-Options` or CSP `frame-ancestors`.
+
+Open the URL in a regular tab first. If it opens there but framing is disallowed, use `mockData` or `content` for the embedded example. For testing a top-level page in a separate session, use a separate local browser profile or a [hosted browser desktop](https://cloudbrowser.tv/browser-in-browser#browser-steps).
